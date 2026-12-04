@@ -1,7 +1,7 @@
-const { map } = require('ramda');
+import { map } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const eqDotPathsShallow = require('./eq-dot-paths-shallow');
+import { testHarnessUnary } from '../../test/utils.js';
+import eqDotPathsShallow from './eq-dot-paths-shallow.js';
 
 const cases = [
   ['foo', { foo: 1 }, { foo: 1 }, true],

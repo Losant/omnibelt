@@ -1,7 +1,7 @@
-const { pipe, map, apply, adjust } = require('ramda');
+import { pipe, map, apply, adjust } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const equalsShallow = require('./equals-shallow');
+import { testHarnessUnary } from '../../test/utils.js';
+import equalsShallow from './equals-shallow.js';
 
 const getTestDate = () => new Date(2017, 1, 1);
 

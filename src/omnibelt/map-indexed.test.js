@@ -1,5 +1,5 @@
-const { testCases } = require('../../test/utils');
-const mapIndexed = require('./map-indexed');
+import { testCases } from '../../test/utils.js';
+import mapIndexed from './map-indexed.js';
 
 testCases(mapIndexed, [
   [

@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 
-const { curryN, __, compose, objOf, keys } = require('ramda');
-const fs = require('fs-extra');
-const path = require('path');
-const Handlebars = require('handlebars');
+import { curryN, __, compose, objOf, keys } from 'ramda';
+import fs from 'fs-extra';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Handlebars from 'handlebars';
 
-const omnibeltR = require('../src/ramda');
-const omnibelt_ = require('../src/lodash');
+import * as omnibeltR from '../src/ramda/index.js';
+import * as omnibelt_ from '../src/lodash/index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const readFileSync = curryN(2, fs.readFileSync)(__, 'utf8');
 const writeFile = curryN(2, fs.writeFileSync);

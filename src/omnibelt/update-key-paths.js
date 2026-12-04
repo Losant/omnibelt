@@ -1,17 +1,18 @@
-const pipe = require('ramda/src/pipe');
-const assocPath = require('ramda/src/assocPath');
-const adjust = require('ramda/src/adjust');
-const apply = require('ramda/src/apply');
+import { pipe, assocPath, adjust, apply } from 'ramda';
 
-const list = require('./list');
-const ensureArray = require('./ensure-array');
-const updateKeysWith = require('./update-keys-with');
+import list from './list.js';
+import ensureArray from './ensure-array.js';
+import updateKeysWith from './update-keys-with.js';
 
 /**
  * Updates the key paths for a given object according to the provided map of
  * { oldKey: newKey } where `newKey` is an array. Any keys that aren't included
  * in the map will be passed through unchanged.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name updateKeyPaths
  * @signature { a: [String] } -> { a: * } -> { b: * }
  *
  * @example
@@ -23,4 +24,4 @@ const updateKeyPaths = updateKeysWith(pipe(
   apply(assocPath)
 ));
 
-module.exports = updateKeyPaths;
+export default updateKeyPaths;

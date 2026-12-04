@@ -1,5 +1,5 @@
-const { testCases } = require('../../test/utils');
-const containsAll = require('./contains-all');
+import { testCases } from '../../test/utils.js';
+import containsAll from './contains-all.js';
 
 testCases(containsAll, [
   [

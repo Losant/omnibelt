@@ -1,7 +1,7 @@
-const { pipe, map, apply, adjust } = require('ramda');
+import { pipe, map, apply, adjust } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const dotPath = require('./dot-path');
+import { testHarnessUnary } from '../../test/utils.js';
+import dotPath from './dot-path.js';
 
 const testObj = {
   foo: 'bar',

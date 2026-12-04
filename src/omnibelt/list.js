@@ -1,12 +1,18 @@
-const unapply = require('ramda/src/unapply');
-const identity = require('ramda/src/identity');
+import { unapply, identity } from 'ramda';
 
 /**
- * TODO: TESTS
- * TODO: DOCS
+ * Converts any number of arguments into an array.
  *
+ * @func
+ * @memberof module:omnibelt
+ * @name list
  * @signature *... -> Array<*>
+ *
+ * @example
+ *   list(1, 2, 3); // => [1, 2, 3]
+ *   list('foo');   // => ['foo']
+ *   list();        // => []
  */
 const list = unapply(identity);
 
-module.exports = list;
+export default list;

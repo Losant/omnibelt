@@ -1,4 +1,4 @@
-const timeoutP = require('./timeout-p');
+import timeoutP from './timeout-p.js';
 
 it('should correctly deal with promise timeouts', async () => {
   const p1 = new Promise((f) => { setTimeout(() => { f('a'); }, 100); });

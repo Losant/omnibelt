@@ -1,7 +1,7 @@
-const { map, apply } = require('ramda');
+import { map, apply } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const clampPositive = require('./clamp-positive');
+import { testHarnessUnary } from '../../test/utils.js';
+import clampPositive from './clamp-positive.js';
 
 const cases = [
   [-1, 0],

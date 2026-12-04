@@ -1,5 +1,5 @@
-const forEachSerialP = require('./for-each-serial-p');
-const sleep = require('./sleep');
+import forEachSerialP from './for-each-serial-p.js';
+import sleep from './sleep.js';
 
 const harness = async (input) => {
   const output = [];

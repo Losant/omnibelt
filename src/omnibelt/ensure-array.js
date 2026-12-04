@@ -1,7 +1,7 @@
-const ifElse = require('ramda/src/ifElse');
-const isArrayLikeObject = require('lodash/fp/isArrayLikeObject');
+import isArrayLikeObject from 'lodash/fp/isArrayLikeObject.js';
+import { ifElse } from 'ramda';
 
-const list = require('./list');
+import list from './list.js';
 
 /**
  * Takes a value of any type and returns an array. If the value is array-like
@@ -26,4 +26,4 @@ const ensureArray = ifElse(
   list
 );
 
-module.exports = ensureArray;
+export default ensureArray;

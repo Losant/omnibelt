@@ -1,5 +1,4 @@
-const map = require('ramda/src/map');
-const addIndex = require('ramda/src/addIndex');
+import { map, addIndex } from 'ramda';
 
 /**
  * `R.map` with the index added.
@@ -14,12 +13,12 @@ const addIndex = require('ramda/src/addIndex');
  * @see `R.map`, `R.addIndex`, `R.mapObjIndexed`
  *
  * @example
- * map(
- *   (value, index) => `${value}-{index}`,
+ * mapIndexed(
+ *   (value, index) => `${value}-${index}`,
  *   ['a', 'b']
  * );
  * // ['a-0', 'b-1']
  */
 const mapIndexed = addIndex(map);
 
-module.exports = mapIndexed;
+export default mapIndexed;

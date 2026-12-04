@@ -1,14 +1,6 @@
-const __ = require('ramda/src/__');
-const filter = require('ramda/src/filter');
-const gt = require('ramda/src/gt');
-const compose = require('ramda/src/compose');
-const unnest = require('ramda/src/unnest');
-const keys = require('ramda/src/keys');
-const map = require('ramda/src/map');
-const unless = require('ramda/src/unless');
-const equals = require('ramda/src/equals');
+import { __, filter, gt, compose, unnest, keys, map, unless, equals } from 'ramda';
 
-const count = require('./count');
+import count from './count.js';
 
 const gt1 = gt(__, 1);
 
@@ -20,10 +12,11 @@ const parseIntIfPossible =
   );
 
 /**
- * Finds *any* intersections between any number of lists.
+ * Finds all values that appear in more than one list across any number of lists (any intersections).
  *
- * TODO: Handle strings that look like numbers. See tests.
- *
+ * @func
+ * @memberof module:omnibelt
+ * @name intersectAny
  * @signature [[String | Number a]] -> [a]
  *
  * @example
@@ -39,4 +32,4 @@ const intersectAny =
     unnest
   );
 
-module.exports = intersectAny;
+export default intersectAny;

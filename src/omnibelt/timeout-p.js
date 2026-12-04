@@ -1,5 +1,5 @@
-const curry = require('ramda/src/curry');
-const defer = require('./defer');
+import { curry } from 'ramda';
+import defer from './defer.js';
 
 /**
  * A promise timeout helper. If the given promise does not resolve within the given
@@ -48,4 +48,4 @@ const timeoutP = curry((ms, promise) => {
   return deferred.promise;
 });
 
-module.exports = timeoutP;
+export default timeoutP;

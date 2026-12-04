@@ -1,5 +1,5 @@
-const curryN = require('ramda/src/curryN');
-const stringFormat = require('string-format');
+import { curryN } from 'ramda';
+import stringFormat from 'string-format';
 
 /**
  * Formats a string.
@@ -8,6 +8,10 @@ const stringFormat = require('string-format');
  * It handles more than I'm indicating in the type signature here. Once you play around with it,
  * feel free to put some more examples and update these docs.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name format
  * @signature String -> String | Object -> String
  *
  * @example
@@ -16,4 +20,4 @@ const stringFormat = require('string-format');
  */
 const format = curryN(2, stringFormat);
 
-module.exports = format;
+export default format;

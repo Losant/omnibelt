@@ -1,4 +1,4 @@
-const trace = require('./trace');
+import trace from './trace.js';
 
 describe('trace', () => {
 

@@ -1,17 +1,21 @@
-const curry = require('ramda/src/curry');
-const when = require('ramda/src/when');
-const either = require('ramda/src/either');
-const isNil = require('ramda/src/isNil');
-const complement = require('ramda/src/complement');
-const always = require('ramda/src/always');
+import { curry, when, either, isNil, complement, always } from 'ramda';
 
-const isPopulatedString = require('./is-populated-string');
+import isPopulatedString from './is-populated-string.js';
 
 /**
- * TODO: TESTS
- * TODO: DOCS
+ * Returns the provided value if it is a populated (non-empty) string;
+ * otherwise returns the default value.
  *
+ * @func
+ * @memberof module:omnibelt
+ * @name defaultToStrict
  * @signature * a -> * b -> a|b
+ *
+ * @example
+ *   defaultToStrict('default', 'hello'); // => 'hello'
+ *   defaultToStrict('default', '');      // => 'default'
+ *   defaultToStrict('default', null);    // => 'default'
+ *   defaultToStrict('default', 123);     // => 'default'
  */
 const defaultToStrict = curry((def, val) =>
   when(
@@ -20,4 +24,4 @@ const defaultToStrict = curry((def, val) =>
   )(val)
 );
 
-module.exports = defaultToStrict;
+export default defaultToStrict;

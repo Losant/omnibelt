@@ -1,22 +1,21 @@
-const pipe = require('ramda/src/pipe');
-const curry = require('ramda/src/curry');
-const map = require('ramda/src/map');
-const apply = require('ramda/src/apply');
-const equals = require('ramda/src/equals');
+import { pipe, curry, map, apply, equals } from 'ramda';
 
-const dotPath = require('./dot-path');
+import dotPath from './dot-path.js';
 
 /**
- * Useful for doing comparing two objects (e.g. component props or state) to see if a
- * particular property value has changed. Accepts either a standard key name or a
- * dot-separated path for the property to check and does a deep equality check on the
- * property values.
+ * Compares two objects to see if the value at a dot-separated path is equal between
+ * them using deep equality.
  *
+ * @func
+ * @memberof module:omnibelt
+ * @name eqDotPaths
  * @signature String -> Object -> Object -> Boolean
- *   eqDotPathsShallow('foo', { foo: 1 }, { foo: 1 }); // => true
- *   eqDotPathsShallow('foo', { foo: 1 }, { foo: 2 }); // => false
- *   eqDotPathsShallow('a', { a: [1, 2, 3] }, { a: [1, 2, 3] }); // => true
- *   eqDotPathsShallow('a', { a: { b: [1, 2, 3] } }, { a: { b: [1, 2, 3] } }); // true
+ *
+ * @example
+ *   eqDotPaths('foo', { foo: 1 }, { foo: 1 }); // => true
+ *   eqDotPaths('foo', { foo: 1 }, { foo: 2 }); // => false
+ *   eqDotPaths('a.b', { a: { b: 1 } }, { a: { b: 1 } }); // => true
+ *   eqDotPaths('a.b', { a: { b: 1 } }, { a: { b: 2 } }); // => false
  */
 const eqDotPaths = curry((stringPath, a, b) =>
   pipe(
@@ -25,4 +24,4 @@ const eqDotPaths = curry((stringPath, a, b) =>
   )([a, b])
 );
 
-module.exports = eqDotPaths;
+export default eqDotPaths;

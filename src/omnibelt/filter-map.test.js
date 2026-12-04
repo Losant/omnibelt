@@ -1,7 +1,7 @@
-const { map } = require('ramda');
+import { map } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const filterMap = require('./filter-map');
+import { testHarnessUnary } from '../../test/utils.js';
+import filterMap from './filter-map.js';
 
 const allCases = [
   {

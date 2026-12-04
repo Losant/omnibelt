@@ -1,4 +1,4 @@
-const allSettledP = require('./all-settled-p');
+import allSettledP from './all-settled-p.js';
 
 describe('allSettledP', () => {
   it('should correctly settle the promises for an array', async () => {

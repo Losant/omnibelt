@@ -1,50 +1,44 @@
-const _ = require('lodash/fp');
-
-// TODO: Maybe grab these methods from individual packages
-// NOTES: when deconstructing, parseInt conflicts poorly with native parseInt
-// so for now, just use native parseInt, or toInteger
-
 /**
  * @module lodash
  */
-module.exports.camelCase = _.camelCase;
-module.exports.capitalize = _.capitalize;
-module.exports.castArray = _.castArray;
-module.exports.compact = _.compact;
-module.exports.deburr = _.deburr;
-module.exports.escape = _.escape;
-module.exports.escapeRegExp = _.escapeRegExp;
-module.exports.flip = _.flip;
-module.exports.forEach = _.forEach;
-module.exports.isArrayLike = _.isArrayLike;
-module.exports.isNull = _.isNull;
-module.exports.isPlainObject = _.isPlainObject;
-module.exports.isUndefined = _.isUndefined;
-module.exports.kebabCase = _.kebabCase;
-module.exports.keyBy = _.keyBy;
-module.exports.lowerFirst = _.lowerFirst;
-module.exports.mapKeys = _.mapKeys;
-module.exports.noop = _.noop;
-module.exports.pad = _.pad;
-module.exports.padChars = _.padChars;
-module.exports.padCharsEnd = _.padCharsEnd;
-module.exports.padCharsStart = _.padCharsStart;
-module.exports.padEnd = _.padEnd;
-module.exports.padStart = _.padStart;
-module.exports.snakeCase = _.snakeCase;
-module.exports.split = _.split;
-module.exports.startCase = _.startCase;
-module.exports.toInteger = _.toInteger;
-module.exports.toLower = _.toLower;
-module.exports.toNumber = _.toNumber;
-module.exports.toPlainObject = _.toPlainObject;
-module.exports.toString = _.toString;
-module.exports.toUpper = _.toUpper;
-module.exports.size = _.size;
-module.exports.trim = _.trim;
-module.exports.trimEnd = _.trimEnd;
-module.exports.trimStart = _.trimStart;
-module.exports.truncate = _.truncate;
-module.exports.unescape = _.unescape;
-module.exports.upperFirst = _.upperFirst;
-module.exports.words = _.words;
+export { default as camelCase } from 'lodash/fp/camelCase.js';
+export { default as capitalize } from 'lodash/fp/capitalize.js';
+export { default as castArray } from 'lodash/fp/castArray.js';
+export { default as compact } from 'lodash/fp/compact.js';
+export { default as deburr } from 'lodash/fp/deburr.js';
+export { default as escape } from 'lodash/fp/escape.js';
+export { default as escapeRegExp } from 'lodash/fp/escapeRegExp.js';
+export { default as flip } from 'lodash/fp/flip.js';
+export { default as forEach } from 'lodash/fp/forEach.js';
+export { default as isArrayLike } from 'lodash/fp/isArrayLike.js';
+export { default as isNull } from 'lodash/fp/isNull.js';
+export { default as isPlainObject } from 'lodash/fp/isPlainObject.js';
+export { default as isUndefined } from 'lodash/fp/isUndefined.js';
+export { default as kebabCase } from 'lodash/fp/kebabCase.js';
+export { default as keyBy } from 'lodash/fp/keyBy.js';
+export { default as lowerFirst } from 'lodash/fp/lowerFirst.js';
+export { default as mapKeys } from 'lodash/fp/mapKeys.js';
+export { default as noop } from 'lodash/fp/noop.js';
+export { default as pad } from 'lodash/fp/pad.js';
+export { default as padChars } from 'lodash/fp/padChars.js';
+export { default as padCharsEnd } from 'lodash/fp/padCharsEnd.js';
+export { default as padCharsStart } from 'lodash/fp/padCharsStart.js';
+export { default as padEnd } from 'lodash/fp/padEnd.js';
+export { default as padStart } from 'lodash/fp/padStart.js';
+export { default as snakeCase } from 'lodash/fp/snakeCase.js';
+export { default as split } from 'lodash/fp/split.js';
+export { default as startCase } from 'lodash/fp/startCase.js';
+export { default as toInteger } from 'lodash/fp/toInteger.js';
+export { default as toLower } from 'lodash/fp/toLower.js';
+export { default as toNumber } from 'lodash/fp/toNumber.js';
+export { default as toPlainObject } from 'lodash/fp/toPlainObject.js';
+export { default as toString } from 'lodash/fp/toString.js';
+export { default as toUpper } from 'lodash/fp/toUpper.js';
+export { default as size } from 'lodash/fp/size.js';
+export { default as trim } from 'lodash/fp/trim.js';
+export { default as trimEnd } from 'lodash/fp/trimEnd.js';
+export { default as trimStart } from 'lodash/fp/trimStart.js';
+export { default as truncate } from 'lodash/fp/truncate.js';
+export { default as unescape } from 'lodash/fp/unescape.js';
+export { default as upperFirst } from 'lodash/fp/upperFirst.js';
+export { default as words } from 'lodash/fp/words.js';

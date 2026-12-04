@@ -1,4 +1,4 @@
-const mergeWithArrays = require('./merge-with-arrays');
+import mergeWithArrays from './merge-with-arrays.js';
 
 describe('mergeWithArrays', () => {
 

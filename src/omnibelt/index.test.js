@@ -1,11 +1,15 @@
-const fs = require('fs-extra');
-const { camelCase } = require('lodash/fp');
-const {
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import fs from 'fs-extra';
+import { camelCase } from '../lodash/index.js';
+import {
   filter, allPass, endsWith, complement, equals, slice, map, pipe, keys,
-  all, is, concat
-} = require('ramda');
+  all, is
+} from 'ramda';
 
-const index = require('./index');
+import * as index from './index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const getExportedMethods = async () => {
   return fs.readdir(__dirname)
@@ -31,11 +35,9 @@ it('exports all utilities', async () => {
 });
 
 it('exports only functions', async () => {
-  const funcs = await getExportedMethods().then(
-    map(pipe(
-      concat('./'),
-      require
-    ))
+  const files = await getExportedMethods();
+  const funcs = await Promise.all(
+    files.map(async (file) => (await import(`./${file}`)).default)
   );
 
   const results = map(is(Function), funcs);

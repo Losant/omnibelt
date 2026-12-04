@@ -1,7 +1,6 @@
-const pipe = require('ramda/src/pipe');
-const zipObj = require('ramda/src/zipObj');
+import { pipe, zipObj } from 'ramda';
 
-const list = require('./list');
+import list from './list.js';
 
 /**
  * Converts function arguments to an object based on the provided array of keys.
@@ -25,4 +24,4 @@ const list = require('./list');
  */
 const argsToObj = (keys) => pipe(list, zipObj(keys));
 
-module.exports = argsToObj;
+export default argsToObj;

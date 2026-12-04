@@ -1,12 +1,21 @@
-const complement = require('ramda/src/complement');
-const isNil = require('ramda/src/isNil');
+import { complement, isNil } from 'ramda';
 
 /**
  * Takes a value and returns true if the value is neither null nor undefined;
  * returns false if not.
  *
+ * @func
+ * @memberof module:omnibelt
+ * @name isNotNil
  * @signature * -> Boolean
+ *
+ * @example
+ *   isNotNil(null);      // => false
+ *   isNotNil(undefined); // => false
+ *   isNotNil(0);         // => true
+ *   isNotNil('');        // => true
+ *   isNotNil(false);     // => true
  */
 const isNotNil = complement(isNil);
 
-module.exports = isNotNil;
+export default isNotNil;

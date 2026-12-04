@@ -1,9 +1,9 @@
-const {
+import {
   pipe, unary, map, prop, always, tryCatch
-} = require('ramda');
+} from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const keyByWith = require('./key-by-with');
+import { testHarnessUnary } from '../../test/utils.js';
+import keyByWith from './key-by-with.js';
 
 const testHarnessAdapter = (obj) => {
   const { list, keyFn, valueFn, expectedResult } = obj;

@@ -1,7 +1,7 @@
-const { pipe, map, apply, adjust } = require('ramda');
+import { pipe, map, apply, adjust } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const ensureStartsWith = require('./ensure-starts-with');
+import { testHarnessUnary } from '../../test/utils.js';
+import ensureStartsWith from './ensure-starts-with.js';
 
 const cases = [
   ['foo', 'foo-bar', 'foo-bar'],

@@ -1,16 +1,20 @@
-const compose = require('ramda/src/compose');
-const curryN = require('ramda/src/curryN');
-const flip = require('ramda/src/flip');
-const _round = require('lodash/round');
+import _round from 'lodash/round.js';
+import { compose, curryN, flip } from 'ramda';
 
 /**
- * Curried FP version of `lodash.round`
- * NOTE: `lodash/fp.round` has a fixed arity of one, therefore
- *       a precision cannot be specified.
+ * Curried FP version of `lodash.round` with precision as the first argument.
  *
+ * @func
+ * @memberof module:omnibelt
+ * @name round
  * @signature Number -> Number -> Number
  * @see lodash.round
+ *
+ * @example
+ *   round(2, 4.006);   // => 4.01
+ *   round(2)(4.006);   // => 4.01
+ *   round(0, 4.006);   // => 4
  */
 const round = compose(flip, curryN(2))(_round);
 
-module.exports = round;
+export default round;

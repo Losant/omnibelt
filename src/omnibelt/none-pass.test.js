@@ -1,9 +1,9 @@
-const {
+import {
   pipe, map, apply, adjust, equals, is
-} = require('ramda');
+} from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const nonePass = require('./none-pass');
+import { testHarnessUnary } from '../../test/utils.js';
+import nonePass from './none-pass.js';
 
 const isFoo = equals('foo');
 const isBar = equals('bar');

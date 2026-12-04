@@ -1,5 +1,5 @@
-const { testCases } = require('../../test/utils');
-const ensureArray = require('./ensure-array');
+import { testCases } from '../../test/utils.js';
+import ensureArray from './ensure-array.js';
 
 const args = (() => {
   let argHolder;

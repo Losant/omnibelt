@@ -1,4 +1,4 @@
-const curry = require('ramda/src/curry');
+import { curry } from 'ramda';
 
 const objAccumulator = (accumulator, transformed, original) => { accumulator[original[0]] = transformed; };
 const aryAccumulator = (accumulator, transformed) => { accumulator.push(transformed); };
@@ -31,6 +31,11 @@ const makeEvaluator = (func, iterator, accFunc, accumulator) => {
  * @param {Iterable} iterable - Object or iterable
  * @return {Promise} A promise that will resolve to either an array or object when iteration is done
  * @summary Function -> Iterable -> Promise<iterable>
+ *
+ * @example
+ *   const asyncUpper = async (str) => str.toUpperCase();
+ *   await mapSerialP(asyncUpper, ['a', 'b']);
+ *   // => ['A', 'B']
  */
 const mapSerialP = curry(async (func, iterable) => {
   if (!iterable) { return iterable; }
@@ -53,4 +58,4 @@ const mapSerialP = curry(async (func, iterable) => {
   return accumulator;
 });
 
-module.exports = mapSerialP;
+export default mapSerialP;

@@ -1,11 +1,13 @@
-const curry = require('ramda/src/curry');
-const reduce = require('ramda/src/reduce');
-const assoc = require('ramda/src/assoc');
+import { curry, reduce, assoc } from 'ramda';
 
 /**
  * A variant of `keyBy` / `indexBy` that accepts getter functions for both the
  * key and the value.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name keyByWith
  * @signature (Object -> key) -> (Object -> value) -> Array<Object> -> Object<key, value>
  *
  * @example
@@ -23,4 +25,4 @@ const keyByWith = curry((getKey, getValue, list) => {
   return reduce(reducer, {}, list);
 });
 
-module.exports = keyByWith;
+export default keyByWith;

@@ -1,9 +1,15 @@
 {
   "name": "omnibelt",
   "description": "A utility belt that normalizes and wraps `Ramda` and `Lodash/FP`.",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "license": "MIT",
-  "main": "src/index.js",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
   "repository": "git@github.com/Losant/omnibelt.git",
   "author": "@Losant",
   "contributors": [
@@ -14,19 +20,19 @@
     }
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
-  "packageManager": "pnpm@10.33.2",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "reinstall": "rm -rf node_modules && pnpm install",
-    "lint": "eslint . --ext .js",
+    "lint": "eslint .",
     "lint:fix": "pnpm lint --fix",
     "lint:staged": "lint-staged",
-    "test": "jest --verbose",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --verbose",
     "test:watch": "pnpm test --watch -o",
     "ramda:index": "node ./scripts/gen-ramda-index-file.js",
     "docs": "pnpm docs:open",
-    "predocs:build": "./scripts/gen-3rd-party-docs.js",
+    "predocs:build": "node ./scripts/gen-3rd-party-docs.js",
     "docs:build": "jsdoc -c jsdoc.json",
     "docs:open": "open ./docs/index.html"
   },
@@ -37,27 +43,18 @@
     "lodash": "^4.18.1",
     "ramda": "^0.32.0",
     "string-format": "^2.0.0",
-    "stringify-object": "^3.3.0"
+    "stringify-object": "^6.0.0"
   },
   "devDependencies": {
-    "@losant/eslint-config-losant": "^2.1.0",
+    "@losant/eslint-config-losant": "^3.0.0",
     "docdash": "^2.0.2",
-    "expect": "^30.3.0",
-    "fs-extra": "^11.3.4",
-    "handlebars": "^4.7.9",
+    "expect": "^30.5.2",
+    "fs-extra": "^11.4.1",
+    "handlebars": "^4.7.10",
     "husky": "^9.1.7",
-    "jest": "^30.3.0",
+    "jest": "^30.5.2",
     "jsdoc": "^4.0.5",
-    "lint-staged": "^16.4.0",
+    "lint-staged": "^17.6.3",
     "present": "^1.0.0"
-  },
-  "eslintConfig": {
-    "extends": "@losant/eslint-config-losant/env/node",
-    "env": {
-      "jest": true
-    },
-    "rules": {
-      "valid-jsdoc": 0
-    }
   }
 }

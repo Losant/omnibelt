@@ -1,7 +1,7 @@
-const { map } = require('ramda');
+import { map } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const eqPaths = require('./eq-paths');
+import { testHarnessUnary } from '../../test/utils.js';
+import eqPaths from './eq-paths.js';
 
 const allCases = [
   {

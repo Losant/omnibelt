@@ -1,6 +1,6 @@
-const resolveProps = require('./resolve-props');
-const sleep = require('./sleep');
-const noop = require('lodash/noop');
+import { noop } from '../lodash/index.js';
+import resolveProps from './resolve-props.js';
+import sleep from './sleep.js';
 
 describe('resolveProps', () => {
   it('should resolve the props on an object', async () => {

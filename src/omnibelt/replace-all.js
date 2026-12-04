@@ -1,11 +1,12 @@
-const pipe = require('ramda/src/pipe');
-const split = require('ramda/src/split');
-const join = require('ramda/src/join');
-const curry = require('ramda/src/curry');
+import { pipe, split, join, curry } from 'ramda';
 
 /**
  * Really, using `R.replace` with regex is fine, but this makes a nice interface.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name replaceAll
  * @signature String -> String -> String -> String
  *
  * @example
@@ -23,4 +24,4 @@ const replaceAll = curry((target, replacement, data) =>
   )(data)
 );
 
-module.exports = replaceAll;
+export default replaceAll;

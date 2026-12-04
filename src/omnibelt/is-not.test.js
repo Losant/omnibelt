@@ -1,7 +1,7 @@
-const { map, apply } = require('ramda');
+import { map, apply } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const isNot = require('./is-not');
+import { testHarnessUnary } from '../../test/utils.js';
+import isNot from './is-not.js';
 
 const caseSections = [
   [Object, [

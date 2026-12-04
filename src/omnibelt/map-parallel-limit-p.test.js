@@ -1,5 +1,5 @@
-const mapParallelLimitP = require('./map-parallel-limit-p');
-const sleep = require('./sleep');
+import mapParallelLimitP from './map-parallel-limit-p.js';
+import sleep from './sleep.js';
 
 const harness = (input) => {
   let areRunning = 0;

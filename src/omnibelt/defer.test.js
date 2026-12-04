@@ -1,4 +1,4 @@
-const defer = require('./defer');
+import defer from './defer.js';
 
 it('should return a deferred', async () => {
   const result1 = defer();

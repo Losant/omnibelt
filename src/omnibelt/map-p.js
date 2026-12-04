@@ -1,12 +1,6 @@
-const curry = require('ramda/src/curry');
-const compose = require('ramda/src/compose');
-const map = require('ramda/src/map');
-const cond = require('ramda/src/cond');
-const is = require('ramda/src/is');
-const T = require('ramda/src/T');
-const identity = require('ramda/src/identity');
-const resolveProps = require('./resolve-props');
-const allSettledP = require('./all-settled-p');
+import { curry, compose, map, cond, is, T, identity } from 'ramda';
+import resolveProps from './resolve-props.js';
+import allSettledP from './all-settled-p.js';
 
 const resolveArray = async (x) => {
   return Promise.all(x)
@@ -49,4 +43,4 @@ const mapP = curry(
   )(data)
 );
 
-module.exports = mapP;
+export default mapP;

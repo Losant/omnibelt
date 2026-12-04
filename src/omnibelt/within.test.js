@@ -1,7 +1,7 @@
-const { map, apply } = require('ramda');
+import { map, apply } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const within = require('./within');
+import { testHarnessUnary } from '../../test/utils.js';
+import within from './within.js';
 
 const withinRange = within(5, 15);
 

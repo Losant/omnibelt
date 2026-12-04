@@ -1,6 +1,6 @@
-const { map, apply } = require('ramda');
-const { testHarnessUnary } = require('../../test/utils');
-const upperCamelCase = require('./upper-camel-case');
+import { map, apply } from 'ramda';
+import { testHarnessUnary } from '../../test/utils.js';
+import upperCamelCase from './upper-camel-case.js';
 
 const cases = [
   ['foo', 'Foo'],

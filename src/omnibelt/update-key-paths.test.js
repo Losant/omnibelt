@@ -1,7 +1,7 @@
-const { map, apply } = require('ramda');
+import { map, apply } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const updateKeyPaths = require('./update-key-paths');
+import { testHarnessUnary } from '../../test/utils.js';
+import updateKeyPaths from './update-key-paths.js';
 
 const updateFooKeyPath = updateKeyPaths({ foo: ['params', 'bar'] });
 

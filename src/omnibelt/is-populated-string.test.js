@@ -1,7 +1,7 @@
-const { map, apply } = require('ramda');
+import { map, apply } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const isPopulatedString = require('./is-populated-string');
+import { testHarnessUnary } from '../../test/utils.js';
+import isPopulatedString from './is-populated-string.js';
 
 const cases = [
   ['foo', true],

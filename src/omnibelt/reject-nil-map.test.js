@@ -1,7 +1,7 @@
-const { map, isNil } = require('ramda');
+import { map, isNil } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const rejectNilMap = require('./reject-nil-map');
+import { testHarnessUnary } from '../../test/utils.js';
+import rejectNilMap from './reject-nil-map.js';
 
 const allCases = [
   {

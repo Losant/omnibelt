@@ -1,4 +1,4 @@
-const noopAsync = require('./noop-async');
+import noopAsync from './noop-async.js';
 
 it('should return a promise of undefined', async () => {
   const result = noopAsync();

@@ -1,9 +1,9 @@
-const {
+import {
   map, apply
-} = require('ramda');
+} from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const stringToBoolean = require('./string-to-boolean');
+import { testHarnessUnary } from '../../test/utils.js';
+import stringToBoolean from './string-to-boolean.js';
 
 const cases = [
   ['true', true],

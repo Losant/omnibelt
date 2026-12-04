@@ -4,12 +4,24 @@
 // TODO: https://github.com/Losant/omnibelt/issues/39
 // TODO: https://github.com/Losant/omnibelt/issues/40
 
-const curry = require('ramda/src/curry');
-const map = require('ramda/src/map');
-const pipe = require('ramda/src/pipe');
-const format = require('./format');
-const stringify = require('./stringify');
+import { curry, map, pipe } from 'ramda';
+import format from './format.js';
+import stringify from './stringify.js';
 
+/**
+ * Unary test harness that executes an assertion against a function with a single argument.
+ * (Deprecated: use `testHarness` instead).
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name testHarnessUnary
+ * @signature Expect -> Function -> * -> * -> void
+ *
+ * @example
+ *   describe('toUpper', () => {
+ *     testHarnessUnary(expect, toUpper, 'hello', 'HELLO');
+ *   });
+ */
 const testHarnessUnary = curry((expect, func, subj, expected) => {
   it(
     pipe(
@@ -20,4 +32,4 @@ const testHarnessUnary = curry((expect, func, subj, expected) => {
   );
 });
 
-module.exports = testHarnessUnary;
+export default testHarnessUnary;

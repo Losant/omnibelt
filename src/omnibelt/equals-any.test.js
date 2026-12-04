@@ -1,5 +1,5 @@
-const { testCases } = require('../../test/utils');
-const equalsAny = require('./equals-any');
+import { testCases } from '../../test/utils.js';
+import equalsAny from './equals-any.js';
 
 testCases(equalsAny, [
   [

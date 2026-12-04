@@ -169,6 +169,13 @@
 /**
  * @func
  * @memberof module:lodash
+ * @name size
+ * @see {@link https://github.com/lodash/lodash/wiki/FP-Guide|FP-Guide For Actual Interface}
+ * @see {@link https://lodash.com/docs/4.17.5#size|_.size}
+ */
+/**
+ * @func
+ * @memberof module:lodash
  * @name snakeCase
  * @see {@link https://github.com/lodash/lodash/wiki/FP-Guide|FP-Guide For Actual Interface}
  * @see {@link https://lodash.com/docs/4.17.5#snakeCase|_.snakeCase}
@@ -228,13 +235,6 @@
  * @name toUpper
  * @see {@link https://github.com/lodash/lodash/wiki/FP-Guide|FP-Guide For Actual Interface}
  * @see {@link https://lodash.com/docs/4.17.5#toUpper|_.toUpper}
- */
-/**
- * @func
- * @memberof module:lodash
- * @name size
- * @see {@link https://github.com/lodash/lodash/wiki/FP-Guide|FP-Guide For Actual Interface}
- * @see {@link https://lodash.com/docs/4.17.5#size|_.size}
  */
 /**
  * @func

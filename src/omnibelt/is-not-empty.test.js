@@ -1,7 +1,7 @@
-const { map, apply } = require('ramda');
+import { map, apply } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const isNotEmpty = require('./is-not-empty');
+import { testHarnessUnary } from '../../test/utils.js';
+import isNotEmpty from './is-not-empty.js';
 
 const cases = [
   ['', false],
