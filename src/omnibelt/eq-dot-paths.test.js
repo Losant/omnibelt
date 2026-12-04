@@ -1,6 +1,4 @@
-import { map } from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import eqDotPaths from './eq-dot-paths.js';
 
 const cases = [
@@ -13,10 +11,6 @@ const cases = [
   ['a.b.c', { a: 'foo' }, { a: 'foo' }, true]
 ];
 
-const testHarnessAdapter = (testCase) => {
-  const [stringPath, objA, objB, expectedResult] = testCase;
-
-  return testHarnessUnary(eqDotPaths(stringPath, objA), objB, expectedResult);
-};
-
-map(testHarnessAdapter)(cases);
+cases.forEach(([stringPath, objA, objB, expectedResult]) => {
+  testHarness(eqDotPaths, [stringPath, objA, objB], expectedResult);
+});

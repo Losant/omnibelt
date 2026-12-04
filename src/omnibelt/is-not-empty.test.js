@@ -1,6 +1,4 @@
-import { map, apply } from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import isNotEmpty from './is-not-empty.js';
 
 const cases = [
@@ -8,6 +6,6 @@ const cases = [
   ['foo', true]
 ];
 
-map(
-  apply(testHarnessUnary(isNotEmpty))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(isNotEmpty, [input], expected);
+});

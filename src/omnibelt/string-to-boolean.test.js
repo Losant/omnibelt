@@ -1,8 +1,4 @@
-import {
-  map, apply
-} from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import stringToBoolean from './string-to-boolean.js';
 
 const cases = [
@@ -24,6 +20,6 @@ const cases = [
   [undefined, false]
 ];
 
-map(
-  apply(testHarnessUnary(stringToBoolean))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(stringToBoolean, [input], expected);
+});

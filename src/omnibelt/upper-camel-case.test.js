@@ -1,5 +1,4 @@
-import { map, apply } from 'ramda';
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import upperCamelCase from './upper-camel-case.js';
 
 const cases = [
@@ -9,6 +8,6 @@ const cases = [
   ['foo bar baz', 'FooBarBaz']
 ];
 
-map(
-  apply(testHarnessUnary(upperCamelCase))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(upperCamelCase, [input], expected);
+});

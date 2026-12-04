@@ -58,7 +58,6 @@ export { default as stringToBoolean } from './string-to-boolean.js';
 export { default as tap } from './tap.js';
 export { default as testCases } from './test-cases.js';
 export { default as testHarness } from './test-harness.js';
-export { default as testHarnessUnary } from './test-harness-unary.js';
 export { default as throttle } from './throttle.js';
 export { default as throttleLeading } from './throttle-leading.js';
 export { default as throttleTrailing } from './throttle-trailing.js';

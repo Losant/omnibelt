@@ -1,6 +1,4 @@
-import { map, apply } from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import isPopulatedString from './is-populated-string.js';
 
 const cases = [
@@ -13,6 +11,6 @@ const cases = [
   [[ 'foo' ], false]
 ];
 
-map(
-  apply(testHarnessUnary(isPopulatedString))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(isPopulatedString, [input], expected);
+});

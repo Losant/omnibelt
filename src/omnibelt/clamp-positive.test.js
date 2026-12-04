@@ -1,6 +1,4 @@
-import { map, apply } from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import clampPositive from './clamp-positive.js';
 
 const cases = [
@@ -15,6 +13,6 @@ const cases = [
   ['foo', 'foo']
 ];
 
-map(
-  apply(testHarnessUnary(clampPositive))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(clampPositive, [input], expected);
+});

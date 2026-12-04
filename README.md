@@ -106,6 +106,7 @@ Below should serve as an "upgrade guide" jumping off point as you are migrating 
     - All files now use standard `import` / `export` syntax (`"type": "module"`).
     - Added `exports` map in `package.json` exposing `.` and `./package.json`. Subpath imports into internal files (e.g. `omnibelt/src/ramda`) are no longer exposed; import all utilities directly from `'omnibelt'`.
     - Added `"sideEffects": false` for improved bundler tree shaking.
+  - Removed deprecated `testHarnessUnary` (use `testHarness` or `testCases` instead).
   - Dropped support for Node.js < 22 (engine updated to `"node": ">=22"`, tested on Node 22, 24, 26, 27).
   - Bumped `stringify-object` to `^6.0.0`.
   - Bumped `lodash` to `^4.18.1`.

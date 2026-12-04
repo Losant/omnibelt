@@ -1,6 +1,4 @@
-import { map, apply } from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import within from './within.js';
 
 const withinRange = within(5, 15);
@@ -12,6 +10,6 @@ const cases = [
   [15, false]
 ];
 
-map(
-  apply(testHarnessUnary(withinRange))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(withinRange, [input], expected);
+});

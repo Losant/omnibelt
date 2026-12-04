@@ -1,6 +1,4 @@
-import { map, apply } from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import isNot from './is-not.js';
 
 const caseSections = [
@@ -42,8 +40,8 @@ caseSections.forEach((section) => {
   const [typeCtor, cases] = section;
 
   describe(`is not ${typeCtor.name}`, () => {
-    map(
-      apply(testHarnessUnary(isNot(typeCtor)))
-    )(cases);
+    cases.forEach(([input, expected]) => {
+      testHarness(isNot(typeCtor), [input], expected);
+    });
   });
 });

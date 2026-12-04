@@ -1,15 +1,9 @@
 import {
-  pipe, unary, map, prop, always, tryCatch
+  pipe, unary, prop, always, tryCatch
 } from 'ramda';
 
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import keyByWith from './key-by-with.js';
-
-const testHarnessAdapter = (obj) => {
-  const { list, keyFn, valueFn, expectedResult } = obj;
-
-  testHarnessUnary(keyByWith(keyFn, valueFn), list, expectedResult);
-};
 
 const cases = [
   {
@@ -29,4 +23,6 @@ const cases = [
   }
 ];
 
-map(testHarnessAdapter)(cases);
+cases.forEach(({ list, keyFn, valueFn, expectedResult }) => {
+  testHarness(keyByWith, [keyFn, valueFn, list], expectedResult);
+});

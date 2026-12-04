@@ -1,6 +1,4 @@
-import { pipe, map, apply, adjust } from 'ramda';
-
-import { testHarnessUnary } from '../../test/utils.js';
+import { testHarness } from '../../test/utils.js';
 import dotPath from './dot-path.js';
 
 const testObj = {
@@ -24,9 +22,6 @@ const cases = [
   ['0.0', [testArr], 1]
 ];
 
-const testHarnessAdapter = pipe(
-  adjust(0, dotPath),
-  apply(testHarnessUnary)
-);
-
-map(testHarnessAdapter)(cases);
+cases.forEach(([path, obj, expected]) => {
+  testHarness(dotPath, [path, obj], expected);
+});
