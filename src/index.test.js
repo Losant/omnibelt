@@ -22,8 +22,12 @@ it('exports default and named matching existing ESM patterns', () => {
   expect(typeof omnibeltDefault.isPopulatedString).toBe('function');
   expect(typeof omnibeltDefault.camelCase).toBe('function');
   expect(typeof omnibeltDefault.map).toBe('function');
+  expect(typeof omnibeltDefault.createError).toBe('function');
+  expect(typeof omnibeltDefault.createTypedError).toBe('function');
   expect(typeof omnibeltNamespace.isPopulatedString).toBe('function');
   expect(typeof omnibeltNamespace.camelCase).toBe('function');
   expect(typeof omnibeltNamespace.map).toBe('function');
+  expect(typeof omnibeltNamespace.createError).toBe('function');
+  expect(typeof omnibeltNamespace.createTypedError).toBe('function');
   expect(omnibeltNamespace.default).toBe(omnibeltDefault);
 });

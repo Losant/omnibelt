@@ -9,6 +9,8 @@ export { default as clampPositive } from './clamp-positive.js';
 export { default as containsAll } from './contains-all.js';
 export { default as containsAny } from './contains-any.js';
 export { default as count } from './count.js';
+export { default as createError } from './create-error.js';
+export { default as createTypedError } from './create-typed-error.js';
 export { default as debounce } from './debounce.js';
 export { default as debounceLeading } from './debounce-leading.js';
 export { default as debounceTrailing } from './debounce-trailing.js';
