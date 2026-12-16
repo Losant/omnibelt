@@ -1,7 +1,5 @@
-const { map, apply } = require('ramda');
-
-const { testHarnessUnary } = require('../../test/utils');
-const isNotNil = require('./is-not-nil');
+import { testHarness } from '../../test/utils.js';
+import isNotNil from './is-not-nil.js';
 
 const cases = [
   [null, false],
@@ -13,6 +11,6 @@ const cases = [
   ['foo', true]
 ];
 
-map(
-  apply(testHarnessUnary(isNotNil))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(isNotNil, [input], expected);
+});

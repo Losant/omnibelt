@@ -1,10 +1,11 @@
-const { expect } = require('expect');
-const testHarness = require('../src/omnibelt/test-harness');
-const testCases = require('../src/omnibelt/test-cases');
-const testHarnessUnary = require('../src/omnibelt/test-harness-unary');
+import { expect } from 'expect';
+import createTestHarness from '../src/omnibelt/test-harness.js';
+import createTestCases from '../src/omnibelt/test-cases.js';
 
-module.exports = {
-  testHarness: testHarness(expect),
-  testCases: testCases(expect),
-  testHarnessUnary: testHarnessUnary(expect)
+export const testHarness = createTestHarness(expect);
+export const testCases = createTestCases(expect);
+
+export default {
+  testHarness,
+  testCases
 };

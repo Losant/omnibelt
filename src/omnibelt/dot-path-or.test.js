@@ -1,7 +1,5 @@
-const { map } = require('ramda');
-
-const { testHarnessUnary } = require('../../test/utils');
-const dotPathOr = require('./dot-path-or');
+import { testHarness } from '../../test/utils.js';
+import dotPathOr from './dot-path-or.js';
 
 const testObj = {
   foo: 'bar',
@@ -24,10 +22,6 @@ const cases = [
   ['N/A', '0.0', [testArr], 1]
 ];
 
-const testHarnessAdapter = (testCase) => {
-  const [defaultValue, stringPath, obj, expectedResult] = testCase;
-
-  return testHarnessUnary(dotPathOr(defaultValue, stringPath), obj, expectedResult);
-};
-
-map(testHarnessAdapter)(cases);
+cases.forEach(([defaultValue, stringPath, obj, expectedResult]) => {
+  testHarness(dotPathOr, [defaultValue, stringPath, obj], expectedResult);
+});

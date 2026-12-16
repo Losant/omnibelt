@@ -1,10 +1,10 @@
-const {
+import {
   compose, subtract, __, curry
-} = require('ramda');
-const present = require('present');
-const round = require('./round');
-const within = require('./within');
-const sleep = require('./sleep');
+} from 'ramda';
+import present from 'present';
+import round from './round.js';
+import within from './within.js';
+import sleep from './sleep.js';
 
 // duration :: Number -> Number -> Number
 const duration = curry(

@@ -1,7 +1,4 @@
-const compose = require('ramda/src/compose');
-const uniq = require('ramda/src/uniq');
-const length = require('ramda/src/length');
-const equals = require('ramda/src/equals');
+import { compose, uniq, length, equals } from 'ramda';
 
 /**
  * Checks to see if all elements in an array are the same.
@@ -14,8 +11,11 @@ const equals = require('ramda/src/equals');
  * @summary Array -> Boolean
  *
  * @example
- * TODO
+ *   allEqual([1, 1, 1]); // => true
+ *   allEqual(['a', 'a']); // => true
+ *   allEqual([1, 2, 1]); // => false
+ *   allEqual([]); // => false
  */
 const allEqual = compose(equals(1), length, uniq);
 
-module.exports = allEqual;
+export default allEqual;

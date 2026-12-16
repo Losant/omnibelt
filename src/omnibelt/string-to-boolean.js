@@ -1,15 +1,16 @@
-const pipe = require('ramda/src/pipe');
-const toLower = require('ramda/src/toLower');
-const trim = require('ramda/src/trim');
-const defaultTo = require('ramda/src/defaultTo');
+import { pipe, toLower, trim, defaultTo } from 'ramda';
 
-const equalsAny = require('./equals-any');
+import equalsAny from './equals-any.js';
 
 /**
  * Cast a configuration string to a boolean value by looking for common "truth" directives.
  * All else is false. This is especially useful for deciphering environment variables.
  * See tests for full behavior.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name stringToBoolean
  * @signature String -> Boolean
  *
  * @example
@@ -26,4 +27,4 @@ const stringToBoolean = pipe(
   equalsAny(['true', 't', 'yes', 'y'])
 );
 
-module.exports = stringToBoolean;
+export default stringToBoolean;

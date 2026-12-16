@@ -1,4 +1,4 @@
-const format = require('./format');
+import format from './format.js';
 
 it('fills in curlies on string', () => {
   const actual = format('foo_{}_baz', 'bar');

@@ -1,6 +1,9 @@
-const r = require('ramda');
-const fs = require('fs');
-const path = require('path');
+import * as r from 'ramda';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const ramdaFuncsNames = Object.keys(r.omit([
   'count',
@@ -18,16 +21,12 @@ const ramdaFuncsNames = Object.keys(r.omit([
   'isNotEmpty'
 ], r));
 
-const moduleExportLines = [];
-ramdaFuncsNames.forEach((funcName) => {
-  moduleExportLines.push(`module.exports.${funcName} = r.${funcName};`);
-});
-const indexText = `const r = require('ramda');
-
-/**
+const indexText = `/**
  * @module ramda
  */
 
-${moduleExportLines.join('\n')}
+export {
+  ${ramdaFuncsNames.join(',\n  ')}
+} from 'ramda';
 `;
 fs.writeFileSync(path.resolve(__dirname, '../src/ramda/index.js'), indexText);

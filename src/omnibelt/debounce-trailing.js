@@ -1,8 +1,12 @@
-const debounce = require('./debounce');
+import debounce from './debounce.js';
 
 /**
  * Creates a debounced function which is called on the trailing edge of the wait timeout.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name debounceTrailing
  * @signature Number -> Function -> Function
  *
  * @example
@@ -11,4 +15,4 @@ const debounce = require('./debounce');
 
 const debounceTrailing = debounce({ trailing: true, leading: false });
 
-module.exports = debounceTrailing;
+export default debounceTrailing;

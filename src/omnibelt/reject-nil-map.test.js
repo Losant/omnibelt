@@ -1,7 +1,7 @@
-const { map, isNil } = require('ramda');
+import { isNil } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const rejectNilMap = require('./reject-nil-map');
+import { testHarness } from '../../test/utils.js';
+import rejectNilMap from './reject-nil-map.js';
 
 const allCases = [
   {
@@ -21,18 +21,10 @@ const allCases = [
   }
 ];
 
-const testHarnessAdapter = ({ label, cases }) => {
-  const runTestCase = (testCase) => {
-    const [transform, input, expected] = testCase;
-
-    const func = rejectNilMap(transform);
-
-    return testHarnessUnary(func, input, expected);
-  };
-
+allCases.forEach(({ label, cases }) => {
   describe(label, () => {
-    map(runTestCase, cases);
+    cases.forEach(([transform, input, expected]) => {
+      testHarness(rejectNilMap, [transform, input], expected);
+    });
   });
-};
-
-map(testHarnessAdapter)(allCases);
+});

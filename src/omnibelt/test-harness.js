@@ -3,13 +3,10 @@
 // TODO: https://github.com/Losant/omnibelt/issues/40
 // NOTE: See `string-to-boolean` tests for example usage.
 
-const curry = require('ramda/src/curry');
-const compose = require('ramda/src/compose');
-const evolve = require('ramda/src/evolve');
-const map = require('ramda/src/map');
+import { curry, compose, evolve, map } from 'ramda';
 
-const format = require('./format');
-const stringify = require('./stringify');
+import format from './format.js';
+import stringify from './stringify.js';
 
 const testCaseToString = compose(
   format('({args}) => {expected}'),
@@ -20,6 +17,19 @@ const testCaseToString = compose(
 );
 
 // testHarness :: Expect -> Function -> [*] -> *
+/**
+ * Test harness that executes a Jest assertion against a function with given arguments and expected result.
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name testHarness
+ * @signature Expect -> Function -> [*] -> * -> void
+ *
+ * @example
+ *   describe('multiply', () => {
+ *     testHarness(expect, multiply, [2, 3], 6);
+ *   });
+ */
 const testHarness = curry((expect, fn, args, expected) => {
   it(
     testCaseToString({ args, expected }),
@@ -27,4 +37,4 @@ const testHarness = curry((expect, fn, args, expected) => {
   );
 });
 
-module.exports = testHarness;
+export default testHarness;

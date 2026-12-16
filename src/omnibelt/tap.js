@@ -1,12 +1,16 @@
-const curry = require('ramda/src/curry');
+import { curry } from 'ramda';
 
 /**
  * Runs the given function with the supplied object, then returns the object.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name tap
  * @signature (a -> *) -> a -> a
  *
  * @example
- *   tap((x) => return 'bar')('foo');   // 'foo'
+ *   tap((x) => 'bar')('foo');          // 'foo'
  *   tap(console.log)('foo');           // 'foo' (and it will have been logged)
  *   compose(
  *     split,
@@ -21,4 +25,4 @@ const tap = curry((fn, x) => {
   return x;
 });
 
-module.exports = tap;
+export default tap;

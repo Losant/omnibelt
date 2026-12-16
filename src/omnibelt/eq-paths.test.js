@@ -1,7 +1,5 @@
-const { map } = require('ramda');
-
-const { testHarnessUnary } = require('../../test/utils');
-const eqPaths = require('./eq-paths');
+import { testHarness } from '../../test/utils.js';
+import eqPaths from './eq-paths.js';
 
 const allCases = [
   {
@@ -23,19 +21,10 @@ const allCases = [
   }
 ];
 
-const testHarnessAdapter = ({ label, cases }) => {
-  const runTestCase = (testCase) => {
-    const [pathToCheck, obj1, obj2, expected] = testCase;
-
-    const func = eqPaths(pathToCheck, obj1);
-    const subject = obj2;
-
-    return testHarnessUnary(func, subject, expected);
-  };
-
+allCases.forEach(({ label, cases }) => {
   describe(label, () => {
-    map(runTestCase, cases);
+    cases.forEach(([pathToCheck, obj1, obj2, expected]) => {
+      testHarness(eqPaths, [pathToCheck, obj1, obj2], expected);
+    });
   });
-};
-
-map(testHarnessAdapter)(allCases);
+});

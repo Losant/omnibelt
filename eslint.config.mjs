@@ -6,7 +6,8 @@ export default [
   {
     languageOptions: {
       globals: {
-        expect: 'readonly'
+        expect: 'readonly',
+        jest: 'readonly'
       }
     }
   }

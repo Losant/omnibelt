@@ -1,5 +1,4 @@
-const complement = require('ramda/src/complement');
-const anyPass = require('ramda/src/anyPass');
+import { complement, anyPass } from 'ramda';
 
 /**
  * Takes a list of predicates and returns a predicate that returns true for a
@@ -9,6 +8,10 @@ const anyPass = require('ramda/src/anyPass');
  * The function returned is a curried function whose arity matches that of the
  * highest-arity predicate.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name nonePass
  * @signature [(*... -> Boolean)] -> (*... -> Boolean)
  *
  * @example
@@ -22,4 +25,4 @@ const anyPass = require('ramda/src/anyPass');
  */
 const nonePass = (predicates) => complement(anyPass(predicates));
 
-module.exports = nonePass;
+export default nonePass;

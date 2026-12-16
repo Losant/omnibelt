@@ -1,7 +1,7 @@
-const { compose } = require('ramda');
+import { compose } from 'ramda';
 
-const { testCases } = require('../../test/utils');
-const tap = require('./tap');
+import { testCases } from '../../test/utils.js';
+import tap from './tap.js';
 
 testCases(tap, [
   [[() => 'bar', 'foo'], 'foo']

@@ -1,14 +1,20 @@
-const curry = require('ramda/src/curry');
-const compose = require('ramda/src/compose');
-const prop = require('ramda/src/prop');
+import { curry, compose, prop } from 'ramda';
 
-const defaultToStrict = require('./default-to-strict');
+import defaultToStrict from './default-to-strict.js';
 
 /**
- * TODO: TESTS
- * TODO: DOCS
+ * If the given object has a populated string at the specified key, returns that value;
+ * otherwise returns the default value.
  *
+ * @func
+ * @memberof module:omnibelt
+ * @name propOrStrict
  * @signature * a -> String -> Object -> a|*
+ *
+ * @example
+ *   propOrStrict('default', 'name', { name: 'Alice' }); // => 'Alice'
+ *   propOrStrict('default', 'name', { name: '' });      // => 'default'
+ *   propOrStrict('default', 'name', {});                // => 'default'
  */
 const propOrStrict = curry((def, key, data) =>
   compose(
@@ -17,4 +23,4 @@ const propOrStrict = curry((def, key, data) =>
   )(data)
 );
 
-module.exports = propOrStrict;
+export default propOrStrict;

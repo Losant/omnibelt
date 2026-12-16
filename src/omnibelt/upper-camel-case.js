@@ -1,10 +1,13 @@
-const compose = require('ramda/src/compose');
-const upperFirst = require('lodash/fp/upperFirst');
-const camelCase = require('lodash/fp/camelCase');
+import { compose } from 'ramda';
+import { camelCase, upperFirst } from '../lodash/index.js';
 
 /**
  * Upper-first-camelcase-ify
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name upperCamelCase
  * @signature String -> String
  *
  * @example
@@ -13,4 +16,4 @@ const camelCase = require('lodash/fp/camelCase');
  */
 const upperCamelCase = compose(upperFirst, camelCase);
 
-module.exports = upperCamelCase;
+export default upperCamelCase;

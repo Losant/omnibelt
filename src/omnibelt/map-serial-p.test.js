@@ -1,5 +1,5 @@
-const mapSerialP = require('./map-serial-p');
-const sleep = require('./sleep');
+import mapSerialP from './map-serial-p.js';
+import sleep from './sleep.js';
 
 const harness = (input) => {
   let areRunning = 0;

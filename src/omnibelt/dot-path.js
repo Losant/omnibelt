@@ -1,12 +1,13 @@
-const useWith = require('ramda/src/useWith');
-const identity = require('ramda/src/identity');
-const path = require('ramda/src/path');
-const split = require('ramda/src/split');
+import { useWith, identity, path, split } from 'ramda';
 
 /**
  * Gets a prop value using a dot-separated path composed of any combination of prop names
  * and/or array indices.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name dotPath
  * @signature String -> Object -> *
  *
  * @example
@@ -18,4 +19,4 @@ const split = require('ramda/src/split');
  */
 const dotPath = useWith(path, [split('.'), identity]);
 
-module.exports = dotPath;
+export default dotPath;

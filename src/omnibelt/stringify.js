@@ -1,18 +1,18 @@
-const __ = require('ramda/src/__');
-const curryN = require('ramda/src/curryN');
-const map = require('ramda/src/map');
-const always = require('ramda/src/always');
-const compose = require('ramda/src/compose');
-const is = require('ramda/src/is');
-const cond = require('ramda/src/cond');
-const T = require('ramda/src/T');
-const join = require('ramda/src/join');
-const stringifyObject = curryN(2, require('stringify-object'))(
+import { __, curryN, map, always, compose, is, cond, T, join } from 'ramda';
+import stringifyObjectFn from 'stringify-object';
+import format from './format.js';
+
+const stringifyObject = curryN(2, stringifyObjectFn)(
   __, { indent: '  ', inlineCharacterLimit: 50 }
 );
-const format = require('./format');
 
 /**
+ * Converts a value into a formatted string representation, handling functions as `<fn>`,
+ * recursively formatting arrays, and formatting objects.
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name stringify
  * @signature * -> String
  *
  * @example
@@ -35,4 +35,4 @@ const stringify = (x) =>
     [T, stringifyObject]
   ])(x);
 
-module.exports = stringify;
+export default stringify;

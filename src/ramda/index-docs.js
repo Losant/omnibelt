@@ -67,6 +67,12 @@
 /**
  * @func
  * @memberof module:ramda
+ * @name andThen
+ * @see {@link http://ramdajs.com/docs/#andThen|R.andThen}
+ */
+/**
+ * @func
+ * @memberof module:ramda
  * @name any
  * @see {@link http://ramdajs.com/docs/#any|R.any}
  */
@@ -871,12 +877,6 @@
 /**
  * @func
  * @memberof module:ramda
- * @name partialObject
- * @see {@link http://ramdajs.com/docs/#partialObject|R.partialObject}
- */
-/**
- * @func
- * @memberof module:ramda
  * @name negate
  * @see {@link http://ramdajs.com/docs/#negate|R.negate}
  */
@@ -973,6 +973,12 @@
 /**
  * @func
  * @memberof module:ramda
+ * @name partialObject
+ * @see {@link http://ramdajs.com/docs/#partialObject|R.partialObject}
+ */
+/**
+ * @func
+ * @memberof module:ramda
  * @name partialRight
  * @see {@link http://ramdajs.com/docs/#partialRight|R.partialRight}
  */
@@ -991,12 +997,6 @@
 /**
  * @func
  * @memberof module:ramda
- * @name paths
- * @see {@link http://ramdajs.com/docs/#paths|R.paths}
- */
-/**
- * @func
- * @memberof module:ramda
  * @name pathEq
  * @see {@link http://ramdajs.com/docs/#pathEq|R.pathEq}
  */
@@ -1011,6 +1011,12 @@
  * @memberof module:ramda
  * @name pathSatisfies
  * @see {@link http://ramdajs.com/docs/#pathSatisfies|R.pathSatisfies}
+ */
+/**
+ * @func
+ * @memberof module:ramda
+ * @name paths
+ * @see {@link http://ramdajs.com/docs/#paths|R.paths}
  */
 /**
  * @func
@@ -1327,8 +1333,8 @@
 /**
  * @func
  * @memberof module:ramda
- * @name andThen
- * @see {@link http://ramdajs.com/docs/#andThen|R.andThen}
+ * @name thunkify
+ * @see {@link http://ramdajs.com/docs/#thunkify|R.thunkify}
  */
 /**
  * @func
@@ -1545,10 +1551,4 @@
  * @memberof module:ramda
  * @name zipWith
  * @see {@link http://ramdajs.com/docs/#zipWith|R.zipWith}
- */
-/**
- * @func
- * @memberof module:ramda
- * @name thunkify
- * @see {@link http://ramdajs.com/docs/#thunkify|R.thunkify}
  */

@@ -1,5 +1,5 @@
-const { testCases } = require('../../test/utils');
-const ensureEndsWith = require('./ensure-ends-with');
+import { testCases } from '../../test/utils.js';
+import ensureEndsWith from './ensure-ends-with.js';
 
 testCases(ensureEndsWith, [
   [['foo', 'bar-foo'], 'bar-foo'],

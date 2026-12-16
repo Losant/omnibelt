@@ -1,12 +1,13 @@
-const curry = require('ramda/src/curry');
-const concat = require('ramda/src/concat');
-const uniq = require('ramda/src/uniq');
-const keys = require('ramda/src/keys');
-const has = require('ramda/src/has');
-const all = require('ramda/src/all');
-const is = require('ramda/src/is');
+import { curry, concat, uniq, keys, has, all, is } from 'ramda';
 
 /**
+ * Performs a shallow equality check between two values or objects by verifying that
+ * both objects have the exact same keys and that corresponding property values are
+ * strictly equal (`Object.is`).
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name equalsShallow
  * @signature * -> * -> Boolean
  *
  * @example
@@ -46,4 +47,4 @@ const equalsShallow = curry((a, b) => {
   return true;
 });
 
-module.exports = equalsShallow;
+export default equalsShallow;

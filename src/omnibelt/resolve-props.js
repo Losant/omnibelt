@@ -1,18 +1,22 @@
-const map = require('ramda/src/map');
-const keys = require('ramda/src/keys');
-const allSettledP = require('./all-settled-p');
+import { map, keys } from 'ramda';
+import allSettledP from './all-settled-p.js';
 
 /**
- * Takes an object where the values may be promises
- * and returns an object where all those promises are resolved.
- * If any individual promise is rejected, resolveProps rejects.
+ * Takes an object where the values may be promises and returns an object
+ * where all those promises are resolved. If any individual promise is rejected,
+ * resolveProps rejects.
  *
- * Similar to http://bluebirdjs.com/docs/api/promise.props.html
- *
- * REASONING: we are trying to no longer use libraries that create their own "Promise"
- * classes with special methods (q/bluebird) - i.e., we want to treat everything like a native promise
- *
+ * @func
+ * @memberof module:omnibelt
+ * @name resolveProps
  * @signature Object -> Promise<Object>
+ *
+ * @example
+ *   const data = await resolveProps({
+ *     user: Promise.resolve({ id: 1 }),
+ *     token: Promise.resolve('abc')
+ *   });
+ *   // => { user: { id: 1 }, token: 'abc' }
  */
 const resolveProps = async (obj) => {
   const result = {};
@@ -27,4 +31,4 @@ const resolveProps = async (obj) => {
   return result;
 };
 
-module.exports = resolveProps;
+export default resolveProps;

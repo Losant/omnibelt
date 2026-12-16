@@ -1,7 +1,5 @@
-const { map } = require('ramda');
-
-const { testHarnessUnary } = require('../../test/utils');
-const filterMap = require('./filter-map');
+import { testHarness } from '../../test/utils.js';
+import filterMap from './filter-map.js';
 
 const allCases = [
   {
@@ -17,18 +15,10 @@ const allCases = [
   }
 ];
 
-const testHarnessAdapter = ({ label, cases }) => {
-  const runTestCase = (testCase) => {
-    const [predicate, transform, input, expected] = testCase;
-
-    const func = filterMap(predicate, transform);
-
-    return testHarnessUnary(func, input, expected);
-  };
-
+allCases.forEach(({ label, cases }) => {
   describe(label, () => {
-    map(runTestCase, cases);
+    cases.forEach(([predicate, transform, input, expected]) => {
+      testHarness(filterMap, [predicate, transform, input], expected);
+    });
   });
-};
-
-map(testHarnessAdapter)(allCases);
+});

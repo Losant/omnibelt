@@ -1,4 +1,4 @@
-const argsToObj = require('./args-to-obj');
+import argsToObj from './args-to-obj.js';
 
 describe('argsToObj', () => {
   it('Uses provided keys', () => {

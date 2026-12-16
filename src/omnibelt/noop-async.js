@@ -1,8 +1,14 @@
 /**
- * This is async version of noop.
+ * An asynchronous no-op function that returns a promise resolving to undefined.
  *
- * @signature -> Promise<undefined>
+ * @func
+ * @memberof module:omnibelt
+ * @name noopAsync
+ * @signature () -> Promise<undefined>
+ *
+ * @example
+ *   await noopAsync(); // => undefined
  */
 const noopAsync = () => { return Promise.resolve(undefined); };
 
-module.exports = noopAsync;
+export default noopAsync;

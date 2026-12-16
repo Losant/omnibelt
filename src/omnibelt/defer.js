@@ -1,10 +1,15 @@
 /**
- * Returns a deferred. No longer in the Promise spec
- * (or Bluebird) - but extremely useful.
- * http://bluebirdjs.com/docs/api/deferred-migration.html
- * https://github.com/kriskowal/q/wiki/API-Reference#qdefer
+ * Returns a deferred object containing a promise along with its resolve and reject callbacks.
  *
- * @signature -> Object
+ * @func
+ * @memberof module:omnibelt
+ * @name defer
+ * @signature () -> { promise: Promise, resolve: Function, reject: Function }
+ *
+ * @example
+ *   const { promise, resolve, reject } = defer();
+ *   setTimeout(() => resolve('done'), 100);
+ *   const result = await promise; // => 'done'
  */
 const defer = () => {
   let resolve, reject;
@@ -15,4 +20,4 @@ const defer = () => {
   return { resolve, reject, promise };
 };
 
-module.exports = defer;
+export default defer;

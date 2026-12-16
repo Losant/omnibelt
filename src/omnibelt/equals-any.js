@@ -1,9 +1,12 @@
-const flip = require('ramda/src/flip');
-const includes = require('ramda/src/includes');
+import { flip, includes } from 'ramda';
 
 /**
  * Predicate that checks to see if a value exists in an array.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name equalsAny
  * @signature Array<* a> -> a -> Boolean
  *
  * @example
@@ -12,4 +15,4 @@ const includes = require('ramda/src/includes');
  */
 const equalsAny = flip(includes);
 
-module.exports = equalsAny;
+export default equalsAny;

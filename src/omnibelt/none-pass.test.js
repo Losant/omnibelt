@@ -1,9 +1,7 @@
-const {
-  pipe, map, apply, adjust, equals, is
-} = require('ramda');
+import { equals, is } from 'ramda';
 
-const { testHarnessUnary } = require('../../test/utils');
-const nonePass = require('./none-pass');
+import { testHarness } from '../../test/utils.js';
+import nonePass from './none-pass.js';
 
 const isFoo = equals('foo');
 const isBar = equals('bar');
@@ -27,13 +25,10 @@ const allCases = [
   }
 ];
 
-const testHarnessAdapter = ({ label, cases }) => {
+allCases.forEach(({ label, cases }) => {
   describe(label, () => {
-    map(pipe(
-      adjust(0, nonePass),
-      apply(testHarnessUnary)
-    ), cases);
+    cases.forEach(([predicates, value, expected]) => {
+      testHarness(nonePass(predicates), [value], expected);
+    });
   });
-};
-
-map(testHarnessAdapter)(allCases);
+});

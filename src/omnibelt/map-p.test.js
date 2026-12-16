@@ -1,7 +1,7 @@
-const { toUpper } = require('lodash/fp');
-const sleep = require('./sleep');
-const mapP = require('./map-p');
-const noop = require('lodash/noop');
+import { toUpper } from 'ramda';
+import { noop } from '../lodash/index.js';
+import sleep from './sleep.js';
+import mapP from './map-p.js';
 
 it('Works with an async iterator on Arrays', () => {
   const actual = mapP((x) => Promise.resolve(x + 1), [1, 2, 3]);

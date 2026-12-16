@@ -1,5 +1,4 @@
-const map = require('ramda/src/map');
-const keys = require('ramda/src/keys');
+import { map, keys } from 'ramda';
 
 const onSettledSuccess = (value) => ({ state: 'fulfilled', value });
 const onSettledReject = (reason) => ({ state: 'rejected', reason });
@@ -47,4 +46,4 @@ const allSettledP = (iterable) => {
   }
 };
 
-module.exports = allSettledP;
+export default allSettledP;

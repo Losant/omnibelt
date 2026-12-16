@@ -1,10 +1,13 @@
-const mergeWith = require('lodash/fp/mergeWith');
-const concat = require('ramda/src/concat');
-const is = require('ramda/src/is');
+import mergeWith from 'lodash/fp/mergeWith.js';
+import { concat, is } from 'ramda';
 
 /**
  * A merge that also handles arrays.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name mergeWithArrays
  * @signature Object -> Object -> Object
  *
  * @example
@@ -30,4 +33,4 @@ const mergeWithArrays =
     }
   );
 
-module.exports = mergeWithArrays;
+export default mergeWithArrays;

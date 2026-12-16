@@ -1,10 +1,7 @@
-const pipe = require('ramda/src/pipe');
-const curry = require('ramda/src/curry');
-const map = require('ramda/src/map');
-const apply = require('ramda/src/apply');
+import { pipe, curry, map, apply } from 'ramda';
 
-const dotPath = require('./dot-path');
-const equalsShallow = require('./equals-shallow');
+import dotPath from './dot-path.js';
+import equalsShallow from './equals-shallow.js';
 
 /**
  * Useful for doing comparing two objects (e.g. component props or state) to see if a
@@ -12,6 +9,10 @@ const equalsShallow = require('./equals-shallow');
  * dot-separated path for the property to check and does a shallow equality check on the
  * property values.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name eqDotPathsShallow
  * @signature String -> Object -> Object -> Boolean
  *
  * @example
@@ -27,4 +28,4 @@ const eqDotPathsShallow = curry((stringPath, a, b) =>
   )([a, b])
 );
 
-module.exports = eqDotPathsShallow;
+export default eqDotPathsShallow;

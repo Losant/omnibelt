@@ -1,13 +1,11 @@
-const { map, apply } = require('ramda');
-
-const { testHarnessUnary } = require('../../test/utils');
-const isNotEmpty = require('./is-not-empty');
+import { testHarness } from '../../test/utils.js';
+import isNotEmpty from './is-not-empty.js';
 
 const cases = [
   ['', false],
   ['foo', true]
 ];
 
-map(
-  apply(testHarnessUnary(isNotEmpty))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(isNotEmpty, [input], expected);
+});

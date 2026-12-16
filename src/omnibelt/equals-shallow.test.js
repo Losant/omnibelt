@@ -1,7 +1,5 @@
-const { pipe, map, apply, adjust } = require('ramda');
-
-const { testHarnessUnary } = require('../../test/utils');
-const equalsShallow = require('./equals-shallow');
+import { testHarness } from '../../test/utils.js';
+import equalsShallow from './equals-shallow.js';
 
 const getTestDate = () => new Date(2017, 1, 1);
 
@@ -29,9 +27,6 @@ const cases = [
   [null, undefined, false]
 ];
 
-const testHarnessAdapter = pipe(
-  adjust(0, equalsShallow),
-  apply(testHarnessUnary)
-);
-
-map(testHarnessAdapter)(cases);
+cases.forEach(([a, b, expected]) => {
+  testHarness(equalsShallow, [a, b], expected);
+});

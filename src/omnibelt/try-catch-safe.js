@@ -1,9 +1,13 @@
-const curry = require('ramda/src/curry');
+import { curry } from 'ramda';
 
 /**
  * A safe version of `try/catch` that returns an [error, result] tuple instead
  * of throwing an error.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name tryCatchSafe
  * @signature Function -> Array<*> -> Array<?Error, *>
  *
  * @example
@@ -18,4 +22,4 @@ const tryCatchSafe = curry((tryFn, args) => {
   }
 });
 
-module.exports = tryCatchSafe;
+export default tryCatchSafe;

@@ -1,6 +1,5 @@
-const curry = require('ramda/src/curry');
-const times = require('ramda/src/times');
-const allSettledP = require('./all-settled-p');
+import { curry, times } from 'ramda';
+import allSettledP from './all-settled-p.js';
 
 const objAccumulator = (accumulator, transformed, original) => { accumulator[original[0]] = transformed; };
 const aryAccumulator = (accumulator, transformed, original, index) => { accumulator[index] = transformed; };
@@ -37,6 +36,11 @@ const makeEvaluator = (func, iterator, accFunc, accumulator, opts) => {
  * @param {Iterable} iterable - Object or iterable
  * @return {Promise} A promise that will resolve to either an array or object when iteration is done
  * @summary Number -> Function -> Iterable -> Promise<iterable>
+ *
+ * @example
+ *   const asyncDouble = async (n) => n * 2;
+ *   await mapParallelLimitP(2, asyncDouble, [1, 2, 3, 4]);
+ *   // => [2, 4, 6, 8]
  */
 
 const mapParallelLimitP = curry(async (maxParallel, func, iterable) => {
@@ -68,4 +72,4 @@ const mapParallelLimitP = curry(async (maxParallel, func, iterable) => {
   return accumulator;
 });
 
-module.exports = mapParallelLimitP;
+export default mapParallelLimitP;

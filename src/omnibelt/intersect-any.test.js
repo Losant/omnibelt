@@ -1,4 +1,4 @@
-const intersectAny = require('./intersect-any');
+import intersectAny from './intersect-any.js';
 
 const foo = 'foo';
 const bar = 'bar';

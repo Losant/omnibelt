@@ -1,5 +1,5 @@
-const { testCases } = require('../../test/utils');
-const count = require('./count');
+import { testCases } from '../../test/utils.js';
+import count from './count.js';
 
 testCases(count, [
   [

@@ -1,7 +1,5 @@
-const { map, apply } = require('ramda');
-
-const { testHarnessUnary } = require('../../test/utils');
-const isPopulatedString = require('./is-populated-string');
+import { testHarness } from '../../test/utils.js';
+import isPopulatedString from './is-populated-string.js';
 
 const cases = [
   ['foo', true],
@@ -13,6 +11,6 @@ const cases = [
   [[ 'foo' ], false]
 ];
 
-map(
-  apply(testHarnessUnary(isPopulatedString))
-)(cases);
+cases.forEach(([input, expected]) => {
+  testHarness(isPopulatedString, [input], expected);
+});

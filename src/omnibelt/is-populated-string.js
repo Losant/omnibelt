@@ -1,11 +1,14 @@
-const is = require('ramda/src/is');
-const allPass = require('ramda/src/allPass');
+import { is, allPass } from 'ramda';
 
-const isNotEmpty = require('./is-not-empty');
+import isNotEmpty from './is-not-empty.js';
 
 /**
  * Checks if a value is both a string and non-empty.
  *
+ *
+ * @func
+ * @memberof module:omnibelt
+ * @name isPopulatedString
  * @signature * -> Boolean
  *
  * @example
@@ -20,4 +23,4 @@ const isPopulatedString = allPass([
   isNotEmpty
 ]);
 
-module.exports = isPopulatedString;
+export default isPopulatedString;
